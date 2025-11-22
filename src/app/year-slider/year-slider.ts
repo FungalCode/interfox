@@ -5,13 +5,13 @@ import { BackButton } from '../back-button/back-button';
 import { SliderComponent } from '../slider/slider';
 
 @Component({
-  selector: 'app-dashboard-plan',
+  selector: 'app-year-slider',
   standalone: true,
   imports: [CommonModule, BackButton, CtaButton, SliderComponent],
-  templateUrl: './dashboard-plan.component.html',
-  styleUrls: ['./dashboard-plan.component.css']
+  templateUrl: './year-slider.html',
+  styleUrls: ['./year-slider.css']
 })
-export class DashboardPlanComponent {
+export class YearSlider {
   years: number = 8;
   
   // Mock calculation variables
