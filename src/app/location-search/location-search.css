@@ -1,0 +1,75 @@
+/* The invisible sheet that catches clicks */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 40; /* Sits above everything else */
+  cursor: default;
+}
+
+.search-container {
+    position: relative;
+    background-color: var(--Foreground);
+    border-radius: var(--radius-large);
+    box-shadow: 0px 8px 0px var(--dDarkendForeground);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 60px; 
+    border: 2px solid transparent;
+    z-index: 10; /* Base level */
+}
+
+/* When active, pop ABOVE the backdrop */
+.search-container.active {
+    z-index: 50; /* 50 > 40, so input remains clickable */
+    
+    border: 2px solid white;
+    border-bottom: none;
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+    background: var(--HighlightedForeground);
+    box-shadow: none; 
+}
+
+input {
+    background: transparent;
+    border: none;
+    color: #FFF;
+    font: var(--font-bubble);
+    width: 100%;
+    outline: none;
+}
+
+.search-icon {
+    color: #ccc;
+    font-size: 40px;
+    line-height: 1;
+}
+
+.results-list {
+    position: absolute;
+    top: 100%;
+    left: -2px;
+    right: -2px;
+    background: var(--Foreground);
+    border: 2px solid white;
+    border-top: none;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0px 8px 0px var(--dDarkendForeground);
+    z-index: 100; /* Highest level */
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.result-item {
+    padding: 15px;
+    color: #ccc;
+    cursor: pointer;
+}
+.result-item:hover { background: #555; }

@@ -1,0 +1,26 @@
+<div class="dropdown-container" [class.open]="isOpen">
+  
+  <!-- The Button Header -->
+  <div class="dropdown-header" (click)="toggle($event)">
+    <span *ngIf="!selectedValue">{{ label }}</span>
+    <span *ngIf="selectedValue">{{ selectedValue }} {{ suffix }}</span>
+  </div>
+
+  <!-- The Scrollable List -->
+  <div class="dropdown-list" *ngIf="isOpen">
+    <div class="scroll-area">
+      <div 
+        class="option" 
+        *ngFor="let opt of options" 
+        (click)="select(opt)">
+        {{ opt }}
+      </div>
+      <!-- Spacer for scrolling past gradient -->
+      <div style="height: 40px;"></div> 
+    </div>
+    
+    <!-- The Gradient Fade at the bottom -->
+    <div class="gradient-overlay"></div>
+  </div>
+  
+</div>

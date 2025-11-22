@@ -1,0 +1,44 @@
+<div class="slider-wrapper">
+  
+  <!-- 1. The Invisible Interaction Layer -->
+  <!-- This catches the user clicks and drags -->
+  <input 
+    type="range" 
+    [min]="min" 
+    [max]="max" 
+    [(ngModel)]="value" 
+    (input)="onInput()"
+    class="native-input"
+  >
+
+  <!-- 2. The Visual Layer -->
+  <div class="visuals">
+    
+    <!-- The White Line (Background) -->
+    <div class="track-bg"></div>
+    
+    <!-- The End Ticks -->
+    <div class="tick left"></div>
+    <div class="tick right"></div>
+
+    <!-- The Orange Line (Progress) -->
+    <div class="track-fill" [style.width.%]="percentage"></div>
+
+    <!-- The Moving Thumb Group -->
+    <!-- We use left.% to position it exactly where the value is -->
+    <div class="thumb-group" [style.left.%]="percentage">
+      
+      <!-- The Orange Ring Circle -->
+      <div class="thumb-handle"></div>
+
+      <!-- The "In X years" Bubble -->
+      <div class="tooltip-bubble">
+        <!-- The Triangle Arrow -->
+        <div class="tooltip-arrow"></div>
+        <span>In {{ value }} years</span>
+      </div>
+
+    </div>
+
+  </div>
+</div>

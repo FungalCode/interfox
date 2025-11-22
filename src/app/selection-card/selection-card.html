@@ -1,0 +1,12 @@
+<div 
+  class="card" 
+  [class.selected]="isSelected" 
+  (click)="onClick()">
+  
+  <!-- Content Projection: This allows us to pass the SVG icon from the parent -->
+  <div class="icon-wrapper">
+    <ng-content></ng-content>
+  </div>
+  
+  <span class="label">{{ label }}</span>
+</div>

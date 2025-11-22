@@ -1,0 +1,25 @@
+<div class="container">
+
+  <div class="bubble">
+    <p>
+    Hi, I’m Interfox!<br />
+    I’m here to help you reach
+    your dream home faster.
+    </p>
+    <svg width="39" height="47" viewBox="0 0 39 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28.5391 46C2.53906 29 1.53906 14 0.539062 1C0.539062 1 26.0296 0.5 38.0391 0.5C16.0391 9.7 21.5391 34 28.5391 46Z" fill="currentColor" stroke="currentColor"/>
+    </svg>
+  </div>
+
+  <app-fox></app-fox>
+
+  <div class="cta-container">
+    <!-- Bind (onClick) to the handleNextStep function -->
+    <app-cta-button
+      label="Next step"
+      [active]="true"
+      (onClick)="handleNextStep()">
+    </app-cta-button>
+  </div>
+  
+</div>

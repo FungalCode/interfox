@@ -1,0 +1,31 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes CTA to bottom, content to top/center */
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--bg-color);
+}
+
+.cards-container {
+  display: flex;
+  gap: 20px; /* Space between the two buttons */
+  width: 100%;
+
+}
+
+.outer-container {
+  width: 100%;
+}
+
+.cta-wrapper {
+  width: 100%;
+}
+
+p {
+  color: #F5f5f5;
+  margin-top: 20vh; /* Push down from the top */
+  text-align: center;
+}

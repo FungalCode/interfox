@@ -1,0 +1,71 @@
+<div class="screen-container">
+  
+  <div class="header">
+    <app-back-button></app-back-button>
+  </div>
+
+  <!-- Form Inputs -->
+  <div class="inputs-wrapper">
+    <!-- Location (Full Width) -->
+    <div class="row">
+      <app-location-search (locationSelected)="handleLocation($event)"></app-location-search>
+    </div>
+
+    <!-- Meters & Rooms (Side by Side) -->
+    <div class="row split">
+      <div class="col">
+        <app-dropdown-selector 
+          label="Meters²"
+          suffix="Meters²" 
+          [start]="10" 
+          [step]="5" 
+          [max]="200" 
+          (valueSelected)="handleMeters($event)">
+        </app-dropdown-selector>
+      </div>
+      <div class="col">
+        <app-dropdown-selector 
+          label="Rooms"
+          suffix="Rooms"
+          [start]="1" 
+          [step]="1" 
+          [max]="10" 
+          (valueSelected)="handleRooms($event)">
+        </app-dropdown-selector>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fox & Bubble Area -->
+  <div class="fox-area" *ngIf="!showResult">
+    <div class="speech-bubble-small">
+      <p>You can always change this later.</p>
+      <svg width="39" height="47" viewBox="0 0 39 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28.5391 46C2.53906 29 1.53906 14 0.539062 1C0.539062 1 26.0296 0.5 38.0391 0.5C16.0391 9.7 21.5391 34 28.5391 46Z" fill="currentColor" stroke="currentColor"/>
+    </svg>
+    </div>
+    
+    <!-- Align Fox to Left -->
+    <div class="fox-pos">
+      <app-fox></app-fox>
+    </div>
+  </div>
+
+  <div class="result-area" *ngIf="showResult">
+    <p class="label">Estimated value:</p>
+    <span class="value sub">650,000 €</span>
+
+    <p class="label sub">Necessary personal funds:</p>
+    <span class="value">162,500 €</span>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-pos">
+    <app-cta-button 
+      [label]="label" 
+      [active]="isFormValid" 
+      (onClick)="onEstimate()">
+    </app-cta-button>
+  </div>
+
+</div>

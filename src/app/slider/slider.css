@@ -1,0 +1,110 @@
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100px; /* Enough height to hold the tooltip below */
+  display: flex;
+  align-items: center;
+}
+
+/* --- 1. NATIVE INPUT (Invisible but functional) --- */
+.native-input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0; /* Invisible */
+  z-index: 10; /* Sits on top to catch interactions */
+  cursor: pointer;
+  margin: 0;
+}
+
+/* --- 2. VISUALS CONTAINER --- */
+.visuals {
+  position: relative;
+  width: 100%;
+  height: 20px; /* Height of the track area */
+  pointer-events: none; /* Let clicks pass through to the input */
+}
+
+/* The White Track */
+.track-bg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #E0E0E0; /* White-ish */
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+
+/* Vertical Ticks at ends */
+.tick {
+  position: absolute;
+  top: 0px; /* Adjust based on track alignment */
+  width: 4px;
+  height: 20px;
+  background-color: #E0E0E0;
+  border-radius: 2px;
+}
+.tick.left { left: 0; }
+.tick.right { right: 0; }
+
+/* The Orange Fill */
+.track-fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 4px;
+  background-color: var(--primary-color);
+  transform: translateY(-50%);
+  border-radius: 2px;
+}
+
+/* --- THUMB & TOOLTIP GROUP --- */
+.thumb-group {
+  position: absolute;
+  top: 50%;
+  /* We transform -50% so the center of the group aligns with the percentage point */
+  transform: translate(-50%, -50%); 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The Circle Handle */
+.thumb-handle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-color); /* Dark center */
+  border: 4px solid var(--primary-color); /* Orange Ring */
+  box-sizing: border-box;
+}
+
+/* The Speech Bubble */
+.tooltip-bubble {
+  margin-top: 15px; /* Space between handle and bubble */
+  background-color: var(--foreground);
+  padding: 10px 20px;
+  border-radius: var(--radius-large);
+  position: relative;
+  white-space: nowrap;
+  
+  color: #E0E0E0;
+  font-family: var(--font-main);
+  font-size: 20px;
+  box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+}
+
+/* The Arrow pointing up */
+.tooltip-arrow {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; 
+  height: 0; 
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid var(--foreground);
+}

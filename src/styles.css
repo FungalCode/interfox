@@ -1,0 +1,25 @@
+:root {
+  --PrimaryColor: #FF6D00;
+  --PrimaryDark: #B24C00;
+  --BgColor: #2E2E2E;
+  --Foreground: #404040;
+  --HighlightedForeground: #4D4D4D;
+  --DarkenedForeground: #262626;
+
+  --radius-large: 15px;
+
+  --font-bubble: 24px "Quicksand", sans-serif;
+  --font-cta: bold 24px "Quicksand", sans-serif;
+}
+
+body {
+  background: var(--BgColor);
+  margin: 0;
+  font: var(--font-bubble);
+}
+
+p {
+  letter-spacing: 1px;
+    font: var(--font-bubble);
+    line-height: 1.5;
+}

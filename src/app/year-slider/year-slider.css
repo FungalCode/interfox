@@ -1,0 +1,71 @@
+.screen-container {
+  padding: 20px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  color: #E0E0E0;
+  font-family: var(--font-main);
+}
+
+.header { margin-bottom: 20px; }
+
+.title {
+  text-align: center;
+  font-weight: 400;
+  font-size: 24px;
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+.slider-container {
+  margin-bottom: 40px;
+  padding: 0 10px; /* Avoid ticks touching edge */
+}
+
+.stats-area {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.label { font-size: 20px; margin-bottom: 10px; color: #ccc; }
+.big-number { font-size: 36px; font-weight: 700; margin: 0; }
+.sub-label { font-size: 16px; color: #999; margin-top: 5px; }
+
+/* Info Card Box */
+.info-card {
+  background-color: var(--foreground); /* Dark gray box */
+  border: 2px solid white; /* White border as seen in screenshot */
+  border-radius: var(--radius-large);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.info-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 20px;
+  color: #ccc;
+  cursor: help;
+}
+
+.card-label {
+  font-size: 20px;
+  color: #ccc;
+  margin: 0 0 15px 0;
+}
+
+.card-number {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cta-pos {
+  margin-top: auto; /* Push to bottom */
+  display: flex;
+  justify-content: center;
+}

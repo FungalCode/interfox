@@ -1,0 +1,34 @@
+<div class="screen-container">
+  <div class="header">
+    <app-back-button></app-back-button>
+  </div>
+
+  <h2 class="title">When would you like to<br>move in?</h2>
+
+  <div class="slider-container">
+    <app-year-slider 
+      [min]="1" 
+      [max]="30" 
+      [value]="years" 
+      (valueChange)="updateCalculation($event)">
+    </app-year-slider>
+  </div>
+
+  <div class="stats-area">
+    <p class="label">Necessary personal funds:</p>
+    <h1 class="big-number">{{ totalFunds | number }}€</h1>
+    <p class="sub-label">(+17% due to inflation)</p>
+  </div>
+
+  <!-- The Info Card -->
+  <div class="info-card">
+    <div class="info-icon">ⓘ</div>
+    <p class="card-label">Monthly savings rate:</p>
+    <h2 class="card-number">{{ monthlySavings | number:'.2-2' }}€</h2>
+  </div>
+
+  <div class="cta-pos">
+    <app-cta-button label="To Dashboard" (onClick)="goToDashboard()"></app-cta-button>
+  </div>
+
+</div>

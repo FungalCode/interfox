@@ -1,0 +1,63 @@
+/* Container to hold the stack */
+.fox-container {
+  position: relative;
+  width: 170px; /* Adjust to your preferred size */
+  height: 170px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Shared styles for all parts to stack them perfectly */
+.fox-part {
+  position: absolute;
+  width: 50%; 
+  height: 50%;
+  object-fit: contain;
+  pointer-events: none; /* Let clicks pass through */
+}
+
+/* --- LAYER ORDER --- */
+.tail { z-index: 1; }
+.body { z-index: 2; }
+.head { z-index: 3; }
+
+/* --- ANIMATIONS --- */
+
+/* 1. The Tail Wag */
+.tail {
+  right: 0;
+  bottom:20%;
+  transform-origin: 0% 60%; 
+  animation: tailWag 2s ease-in-out infinite;
+}
+
+@keyframes tailWag {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 2. The Head Bob (Subtle breathing look) */
+.head {
+  top: 14%;
+  left: 10%;
+  animation: headBob 3s ease-in-out infinite;
+}
+
+@keyframes headBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(4px) rotate(-10deg); }
+}
+
+/* 3. The Body (Squash and Stretch) */
+.body {
+  bottom: 0;
+  right: 30%;
+  animation: bodyBreathe 3s ease-in-out infinite;
+}
+
+@keyframes bodyBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.98) scaleX(1.01); } /* Slight squash */
+}

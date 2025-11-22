@@ -1,0 +1,75 @@
+.dropdown-container {
+  position: relative;
+  width: 100%;
+  background-color: var(--Foreground);
+  border-radius: var(--radius-large);
+  /* 8px Shadow as requested */
+  box-shadow: 0px 8px 0px var(--dDarkendForeground);
+  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+  z-index: 10; /* Ensure it sits below location but above background */
+}
+
+/* Active State (White Border) */
+.dropdown-container.open {
+  border: 2px solid white;
+  /* Fixed invalid CSS variable syntax */
+  box-shadow: 0px 8px 0px var(--dDarkendForeground); 
+  border-bottom-right-radius: 0px;
+  border-bottom-left-radius: 0px;
+  background: var(--HighlightedForeground);
+  z-index: 100; /* Pop to top when open */
+}
+
+.dropdown-header {
+  position: relative;
+  z-index: 99;
+  padding: 18px;
+  text-align: center;
+  color: #E0E0E0;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 90%; /* Start right below header */
+  left: -2px; /* Compensate for border width if active */
+  right: -2px;
+  background-color: var(--Foreground);
+  border-bottom-left-radius: var(--radius-large);
+  border-bottom-right-radius: var(--radius-large);
+  border: 2px solid white;
+  border-top: none; /* Merge with header */
+  overflow: hidden; /* Clip the gradient */
+  z-index: 102;
+  margin-top: 2px; /* Visual tweak */
+}
+
+.scroll-area {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-top: 10px;
+}
+
+.option {
+  padding: 12px;
+  text-align: center;
+  color: #ccc;
+  font-size: 18px;
+  transition: color 0.2s;
+}
+.option:hover {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* The Fade Effect */
+.gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(var(--Foreground), var(--dDarkendForeground));
+  pointer-events: none; /* Allow clicks to pass through if needed, but mainly visual */
+}

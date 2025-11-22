@@ -1,0 +1,27 @@
+<!-- 1. THE INVISIBLE BACKDROP -->
+<!-- This covers the screen. Clicking it calls close(). -->
+<div class="backdrop" *ngIf="isFocused" (click)="close()"></div>
+
+<!-- 2. THE SEARCH CONTAINER -->
+<!-- Added z-index management so it sits ABOVE the backdrop -->
+<div class="search-container" [class.active]="isFocused">
+  <input 
+    type="text" 
+    placeholder="Location" 
+    [(ngModel)]="searchTerm"
+    (focus)="open()" 
+    (input)="filter()"
+  >
+  
+  <span class="search-icon">⌕</span>
+  
+  <!-- Dropdown Results -->
+  <div class="results-list" *ngIf="isFocused && filteredCountries.length > 0">
+    <div 
+      class="result-item" 
+      *ngFor="let c of filteredCountries"
+      (click)="select(c)"> 
+      {{ c }}
+    </div>
+  </div>
+</div>
